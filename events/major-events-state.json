@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-25",
+  "updated": "2026-11-30",
   "events": [
     {
       "name": "CommandFest São Paulo",
@@ -169,7 +169,7 @@
       "evidence": "November 28–29, 2026",
       "game": "lorcana",
       "key": "lorcana|qualifier|fenton|2026",
-      "status": "confirmed",
+      "status": "past",
       "note": "",
       "firstSeen": "2026-11-22"
     },
