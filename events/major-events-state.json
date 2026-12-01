@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "events": [
     {
       "name": "CommandFest São Paulo",
@@ -231,9 +231,9 @@
       "end": "2026-12-13",
       "city": "Alexandria",
       "venue": "",
-      "link": "https://magic.gg/events",
-      "linkLabel": "Official schedule",
-      "source": "https://magic.gg/events",
+      "link": "https://www.esportsadm.in/commandfest",
+      "linkLabel": "Official event link",
+      "source": "https://magic.gg/schedule",
       "evidence": "December 11–13, 2026",
       "game": "magic",
       "key": "magic|commandfest|alexandria|2026",
@@ -283,9 +283,9 @@
       "end": "2026-12-14",
       "city": "Marl",
       "venue": "",
-      "link": "https://magic.gg/events",
-      "linkLabel": "Official schedule",
-      "source": "https://magic.gg/events",
+      "link": "https://jk-events.de/commandfest",
+      "linkLabel": "Official event link",
+      "source": "https://magic.gg/schedule",
       "evidence": "December 12–14, 2026",
       "game": "magic",
       "key": "magic|commandfest|marl|2026",
