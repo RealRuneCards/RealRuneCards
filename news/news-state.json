@@ -1,6 +1,14 @@
 {
   "version": 1,
   "seen": {
+    "https://magic.wizards.com/en/news/announcements/banned-and-restricted-november-30-2026/": {
+      "on": "2026-12-01",
+      "result": "posted"
+    },
+    "https://magic.wizards.com/en/news/mtg-arena/announcements-november-30-2026/": {
+      "on": "2026-12-01",
+      "result": "skipped:not-in-scope"
+    },
     "https://playriftbound.com/en-us/news/organizedplay/regional-championship-na-rules-update/": {
       "on": "2026-11-25",
       "result": "skipped:rules-change-not-extractable"

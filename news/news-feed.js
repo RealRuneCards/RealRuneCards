@@ -18,8 +18,81 @@
 */
 window.RRC_NEWS_FEED = {
   "schema_version": "2",
-  "generated": "2026-11-22",
+  "generated": "2026-12-01",
   "items": [
+    {
+      "id": "magic-banned-and-restricted-november-30-2026",
+      "game": "magic",
+      "type": "banlist",
+      "status": "announced",
+      "url": "news/magic/banned-and-restricted-november-30-2026/index.html",
+      "announced": "2026-11-30",
+      "announced_at": "2026-11-30T15:00:00.000Z",
+      "added_at": "2026-12-01T02:02:34.167Z",
+      "updated": "2026-12-01",
+      "source": {
+        "kind": "article",
+        "name": "Magic: The Gathering (Wizards of the Coast)",
+        "url": "https://magic.wizards.com/en/news/announcements/banned-and-restricted-november-30-2026/",
+        "headline": "Banned and Restricted Announcement – November 30, 2026"
+      },
+      "media": {
+        "type": "image",
+        "src": "news-media/rrc-magic.svg",
+        "alt": "Real Rune Cards Magic news graphic",
+        "rights": "store-owned"
+      },
+      "auto": true,
+      "reviewed": {
+        "by": "Real Rune Cards automatic news collector (facts taken from the official source; no publisher text copied)",
+        "on": "2026-12-01"
+      },
+      "title": "Magic ban list: 10 changes",
+      "summary": "Now banned in Pioneer: Wildgrowth Walker; Badgermole Cub; Academic Dispute; Monstrous Rage. Now banned in Modern: Basking Broodscale; Malevolent Rumble. No longer banned in Pioneer: Amalia Benavides Aguirre. Now restricted in Timeless: Vampiric Tutor. Now banned in Timeless, as a commander: Minsc & Boo, Timeless Heroes. Now banned in Standard: Badgermole Cub and Stormchaser's Talent.",
+      "format": "Pioneer; Modern; Timeless; Standard",
+      "details": [
+        {
+          "heading": "Now banned in Pioneer",
+          "items": [
+            "Wildgrowth Walker",
+            "Badgermole Cub",
+            "Academic Dispute",
+            "Monstrous Rage"
+          ]
+        },
+        {
+          "heading": "Now banned in Modern",
+          "items": [
+            "Basking Broodscale",
+            "Malevolent Rumble"
+          ]
+        },
+        {
+          "heading": "No longer banned in Pioneer",
+          "items": [
+            "Amalia Benavides Aguirre"
+          ]
+        },
+        {
+          "heading": "Now restricted in Timeless",
+          "items": [
+            "Vampiric Tutor"
+          ]
+        },
+        {
+          "heading": "Now banned in Timeless, as a commander",
+          "items": [
+            "Minsc & Boo, Timeless Heroes"
+          ]
+        },
+        {
+          "heading": "Now banned in Standard",
+          "items": [
+            "Badgermole Cub and Stormchaser's Talent"
+          ]
+        }
+      ]
+    },
     {
       "id": "pokemon-play-pokemon-store-prizes-december-2026",
       "game": "pokemon",
