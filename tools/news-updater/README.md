@@ -20,6 +20,11 @@ Respectful access: obeys robots.txt, waits between requests, caps fetches per ru
 around bot challenges. Pokémon.com currently challenges automated clients, so it is reported as
 `access-restricted` in each run summary and no Pokémon items are posted automatically.
 
+Dates: every date a reader sees (cards, article pages, archive, run summary) is UK English with an
+ordinal, e.g. "1st December 2026", from `dates.mjs` (and the matching `fmt()` in `news/news.js`).
+Feed fields, `<time datetime>`, JSON-LD and the sitemap stay ISO `YYYY-MM-DD`.
+Tests: `node tools/news-updater/test-order.mjs` and `node tools/news-updater/test-dates.mjs`.
+
 Local test (no files written): `node tools/news-updater/update-news.mjs --dry-run`
 
 No secrets, tokens or API keys are needed or stored.

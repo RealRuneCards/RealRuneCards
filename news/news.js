@@ -33,7 +33,13 @@
   var PLATFORM_NAMES = { instagram: "Instagram", facebook: "Facebook", x: "X", tiktok: "TikTok", youtube: "YouTube" };
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  function fmt(d) { return new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }); }
+  /* UK ordinal dates ("1st December 2026") from ISO YYYY-MM-DD. Keep in sync with tools/news-updater/dates.mjs. */
+  var MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function ordinal(n) { var t = n % 100; return n + (t >= 11 && t <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th")); }
+  function fmt(d) {
+    var p = String(d).split("-").map(Number);
+    return p.length === 3 && p[1] >= 1 && p[1] <= 12 ? ordinal(p[2]) + " " + MONTH_NAMES[p[1] - 1] + " " + p[0] : String(d);
+  }
   function today() { var n = new Date(); return n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0"); }
   function liveStatus(n) {
     if ((n.type === "rules" || n.type === "banlist") && n.effective && n.effective <= today()) return "effective";

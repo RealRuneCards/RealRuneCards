@@ -23,8 +23,7 @@ const DRY = process.argv.includes("--dry-run");
 const TODAY = new Date().toISOString().slice(0, 10);
 const STAMP = new Date().toISOString();
 const BY = "Real Rune Cards (checked against the official source)";
-const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const fmt = d => { const [y, m, day] = d.split("-").map(Number); return `${day} ${MONTHS[m - 1]} ${y}`; };
+import { fmtLong as fmt } from "./dates.mjs";
 const list = (names, max = 6) => names.length > max ? `${names.slice(0, max).join("; ")} and ${names.length - max} more` : names.join("; ");
 
 function finish(item) {

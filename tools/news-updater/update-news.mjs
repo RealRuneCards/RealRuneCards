@@ -12,6 +12,7 @@ import { fileURLToPath } from "node:url";
 import { USER_AGENT, MAX_AGE_DAYS, MAX_FETCHES_PER_SOURCE, GAMES, SOURCES, EXCLUDE, CATEGORY_RULES, FORMATS } from "./sources.mjs";
 import { blocks, banChanges, statedEffectiveDate, ygoListChanges, eventFacts } from "./facts.mjs";
 import { newsOrder } from "./order.mjs";
+import { fmtLong } from "./dates.mjs";
 import { applyChrome } from "../site/apply-chrome.mjs";
 const RUN_STAMP = new Date().toISOString();
 
@@ -134,7 +135,6 @@ function onOfficialHost(url, game) {
 }
 function slugify(s) { return String(s).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60).replace(/-$/, "") || "update"; }
 function daysBetween(a, b) { return Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 86400000); }
-function fmtLong(d) { const [y, m, day] = d.split("-").map(Number); return `${day} ${MONTHS[m - 1][0].toUpperCase()}${MONTHS[m - 1].slice(1)} ${y}`; }
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
 // "Effective November 23, 2026" / "effective 23 November 2026" -> ISO date. Facts only, no inference.
@@ -446,11 +446,11 @@ async function main() {
         r.candidates = 1;
         const prev = state.yugioh_fl_list;
         state.yugioh_fl_list = listUrl;
-        if (prev === listUrl || knownUrls.has(listUrl)) { r.note = `Current list (effective ${eff}) already known.`; continue; }
-        if (!prev && daysBetween(eff, TODAY) > MAX_AGE) { r.note = `Baseline recorded: current list took effect ${eff}, more than ${MAX_AGE} days ago.`; continue; }
+        if (prev === listUrl || knownUrls.has(listUrl)) { r.note = `Current list (effective ${fmtLong(eff)}) already known.`; continue; }
+        if (!prev && daysBetween(eff, TODAY) > MAX_AGE) { r.note = `Baseline recorded: current list took effect ${fmtLong(eff)}, more than ${MAX_AGE} days ago.`; continue; }
         const g = GAMES.yugioh;
         const rows = ygoListChanges((await get(listUrl)).body);
-        if (!rows.length) { r.note = `New list ${eff} found, but no changed cards could be read; skipped.`; r.skipped = 1; continue; }
+        if (!rows.length) { r.note = `New list effective ${fmtLong(eff)} found, but no changed cards could be read; skipped.`; r.skipped = 1; continue; }
         const byStatus = new Map();
         for (const row of rows) { if (!byStatus.has(row.status)) byStatus.set(row.status, []); byStatus.get(row.status).push(`${row.name}${/^new$/i.test(row.remarks) ? "" : ` (${row.remarks.toLowerCase()})`}`); }
         const order = ["Forbidden", "Limited", "Semi-Limited", "Semi-limited", "Unlimited"];
@@ -521,7 +521,7 @@ async function main() {
     changed = true;
   }
 
-  const lines = [`Player News run ${TODAY}${DRY ? " (dry run)" : ""}: ${added.length} new item(s).`, "", "| Source | Game | Status | Candidates | Fetched | Posted | Skipped | Note |", "|---|---|---|---|---|---|---|---|"];
+  const lines = [`Player News run ${fmtLong(TODAY)}${DRY ? " (dry run)" : ""}: ${added.length} new item(s).`, "", "| Source | Game | Status | Candidates | Fetched | Posted | Skipped | Note |", "|---|---|---|---|---|---|---|---|"];
   for (const r of report) lines.push(`| ${r.source} | ${r.game} | ${r.status} | ${r.candidates} | ${r.fetched} | ${r.posted} | ${r.skipped} | ${r.note.replace(/\|/g, "/").slice(0, 300)} |`);
   if (added.length) { lines.push("", "New items:"); for (const n of added) lines.push(`- [${n.game}/${n.type}] ${n.title} <- ${n.source.url}`, `  ${n.summary}`); }
   const text = lines.join("\n");

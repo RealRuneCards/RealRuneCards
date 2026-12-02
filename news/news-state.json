@@ -10,8 +10,8 @@
       "result": "skipped:not-in-scope"
     },
     "https://playriftbound.com/en-us/news/organizedplay/regional-championship-na-rules-update/": {
-      "on": "2026-11-25",
-      "result": "skipped:rules-change-not-extractable"
+      "on": "2026-12-02",
+      "result": "posted:editorial"
     },
     "https://magic.wizards.com/en/news/announcements/secret-lair-commander-deck-odds-and-ends-decklist/": {
       "on": "2026-11-23",
@@ -226,8 +226,8 @@
       "result": "skipped:not-in-scope"
     },
     "https://disneylorcana.com/en/news/2026/11/the-disney-lorcana-tcg-returns-to-the-epcot-international-festival-of-the-arts-in-2027/": {
-      "on": "2026-11-22",
-      "result": "skipped:no-structured-event-details"
+      "on": "2026-12-02",
+      "result": "posted:editorial"
     },
     "https://disneylorcana.com/en/news/2026/11/london-challenge-recap/": {
       "on": "2026-11-22",
@@ -307,6 +307,10 @@
     },
     "https://www.yugioh-card.com/en/limited/list_2026-10-19/": {
       "on": "2026-11-22",
+      "result": "posted:editorial"
+    },
+    "https://www.pokemon.com/us/news/meet-the-2027-pokemon-latin-america-international-championships-laic-winners/": {
+      "on": "2026-12-02",
       "result": "posted:editorial"
     }
   },

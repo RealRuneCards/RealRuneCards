@@ -56,6 +56,7 @@ function formatsInText(text, formatNames) {
   for (const f of formatNames) if (new RegExp(`\\b${f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(text) && !out.some(x => x.toLowerCase().includes(f.toLowerCase()))) out.push(f);
   return out.join(" and ");
 }
+const HISTORICAL = new RegExp(`\\b(${MONTHS.join("|")}|last (?:year|month|time)|previous(?:ly)?|earlier|was|were|had)\\b`, "i");
 const ACTION = { banned: "banned", unbanned: "unbanned", "no longer banned": "unbanned", restricted: "restricted", unrestricted: "unrestricted", suspended: "suspended" };
 
 // Ban/restriction changes stated on the page: [{ name, action, scope }].
@@ -80,7 +81,9 @@ export function banChanges(html, formatNames) {
       if (m) {
         const plural = /\s(are|have been)\s/i.test(sentence.slice(0, m[1].length + 12));
         const tail = m[4].replace(/[.]+$/, "");
-        const inFmt = (fmtRe && sentence.match(fmtRe)) ? sentence.match(fmtRe)[1] : heading;
+        // Read the format from the words after the verb only, so a card name such as
+        // "Minsc & Boo, Timeless Heroes" is not mistaken for the Timeless format.
+        const inFmt = (fmtRe && tail.match(fmtRe)) ? tail.match(fmtRe)[1] : heading;
         const qual = (tail.match(/^as an? [a-z]+/) || [""])[0];
         const scope = [inFmt ? `in ${inFmt}` : "", qual].filter(Boolean).join(", ");
         const action = ACTION[m[3].toLowerCase()] + (m[2] && ACTION[m[3].toLowerCase()] === "banned" ? "-only" : "");
@@ -89,6 +92,8 @@ export function banChanges(html, formatNames) {
         continue;
       }
       // "... chose to ban <Card> from the set ..." / "... banned <Card> in Core Constructed"
+      // Rationale prose also describes past bans ("the goal of banning X in August was ..."); those are not new changes.
+      if (HISTORICAL.test(sentence)) continue;
       for (const b of sentence.matchAll(/\b(?:to ban|has banned|have banned|we(?:'re| are)? banning|banning)\s+([A-Z][^.;:]{1,60}?)\s+(?:from|in|for)\b/g)) {
         const f = fmtRe && sentence.match(fmtRe);
         add(b[1], "banned", f ? `in ${f[1]}` : (heading ? `in ${heading}` : ""), f ? f[1] : heading);

@@ -2,6 +2,53 @@
   {
     "kind": "manual",
     "item": {
+      "game": "riftbound", "type": "rules", "slug": "regional-championship-na-rules-update",
+      "title": "Riftbound: no note-taking at decklist review and stricter late-decklist penalties for RC Las Vegas",
+      "summary": "For the North American Regional Championship in Las Vegas only, players may no longer write notes while looking at an opponent's decklist, in the review period or between games. Decklists must be registered by Wednesday 9th December 2026, 11:59 pm PST: 1 to 10 minutes late is a game loss, later is a match loss, and a list sent after round 1, more than 8 hours late or after metagame data is published means disqualification. Riot also confirmed you may concede a game you are certain to lose, but not one that would otherwise end in a draw on time.",
+      "announced": "2026-11-23",
+      "location": "Regional Championship Las Vegas (North America)",
+      "details": [
+        { "heading": "Policy change: decklist review", "items": ["No written notes while viewing an opponent's decklist, in the initial review period or between games (sideboarding)"] },
+        { "heading": "Policy change: decklist deadline and penalties", "items": ["Deadline: Wednesday 9th December 2026, 11:59 pm PST", "1 to 10 minutes late: game loss", "Later, but before round 1, within 8 hours of the deadline and before metagame data is published: match loss", "After round 1, more than 8 hours late, or after metagame data is published (whichever comes first): disqualification", "At Pro OPL, a deck that does not match its decklist: match loss, and the deck must be changed to match"] },
+        { "heading": "Clarification: conceding", "items": ["You may concede a game when defeat is certain before time runs out", "You may not concede a game that would otherwise end in a draw on time"] }
+      ],
+      "source": { "url": "https://playriftbound.com/en-us/news/organizedplay/regional-championship-na-rules-update/", "headline": "Regional Championship NA Rules Update" }
+    }
+  },
+  {
+    "kind": "manual",
+    "item": {
+      "game": "pokemon", "type": "event", "slug": "2027-latin-america-international-championships-winners",
+      "title": "Pokémon: 2027 Latin America International Championships winners, São Paulo",
+      "summary": "The 2027 Latin America International Championships, the first International Championships of the 2027 season, ran in São Paulo, Brazil, from 20th to 22nd November 2026. Vinícius Fernandez of Brazil won the Pokémon TCG Masters Division and the UK's Oliver McNally won TCG Seniors, from 3,185 TCG players across all age divisions. The Pokémon Company named the Europe International Championships in London as the next International Championships.",
+      "announced": "2026-11-22",
+      "location": "São Paulo, Brazil",
+      "details": [
+        { "heading": "Pokémon TCG", "items": ["Masters: 1st Vinícius Fernandez (Brazil), 2nd Damian Fernandez Urroz (Argentina), 3rd Owyn Kamerman (Netherlands)", "Seniors champion: Oliver McNally (UK)", "Juniors champion: Lucas Tracy (US)"] },
+        { "heading": "Pokémon VGC", "items": ["Masters champion: Masahiro Taoka (Japan)", "Seniors champion: Charlie Kim (US)", "Juniors champion: James Crawford (US)"] },
+        { "heading": "Pokémon GO", "items": ["Champion: Aiden Hedderly (US)"] }
+      ],
+      "source": { "url": "https://www.pokemon.com/us/news/meet-the-2027-pokemon-latin-america-international-championships-laic-winners", "headline": "Meet the 2027 Pokémon Latin America International Championships (LAIC) Winners" }
+    }
+  },
+  {
+    "kind": "manual",
+    "item": {
+      "game": "lorcana", "type": "event", "slug": "epcot-festival-of-the-arts-2027",
+      "title": "Disney Lorcana returns to the EPCOT International Festival of the Arts, 15th January to 1st March 2027",
+      "summary": "Disney Lorcana is back at the EPCOT International Festival of the Arts at the Walt Disney World Resort from 15th January to 1st March 2027. A free Quest Booklet from the Creations Shop leads to two promo cards: Minnie Mouse – Musical Artist for trading with other guests to collect four set cards, and Belle – Reflective Writer for finding the giant cards around the park. Buying a Hyperia City Illumineer's Trove at set park shops comes with Alice – Tea Alchemist, and a six-card 2027 Festival Collection is sold only at the festival. Promos are while supplies last.",
+      "announced": "2026-11-19", "effective": "2027-01-15",
+      "location": "EPCOT, Walt Disney World Resort",
+      "details": [
+        { "heading": "Free promo cards", "items": ["Collection Quest (trade with other guests for the four cards in the Quest Booklet): Minnie Mouse – Musical Artist", "Ink & Find Scavenger Hunt (find the giant cards around the park): Belle – Reflective Writer", "Gift with a Hyperia City Illumineer's Trove bought at Disney Traders, Souk-al-Magreb or the Disney Lorcana TCG Festival Market: Alice – Tea Alchemist (limit 2 of each item per guest)"] },
+        { "heading": "Festival only", "items": ["2027 Festival Collection: six cards, including Mickey Mouse – Leader of the Band and a Figment glimmer", "Figment playmat and art print"] }
+      ],
+      "source": { "url": "https://disneylorcana.com/en/news/2026/11/the-disney-lorcana-tcg-returns-to-the-epcot-international-festival-of-the-arts-in-2027/", "headline": "The Disney Lorcana TCG returns to the EPCOT International Festival of the Arts in 2027" }
+    }
+  },
+  {
+    "kind": "manual",
+    "item": {
       "game": "pokemon", "type": "event", "slug": "play-pokemon-store-prizes-december-2026",
       "title": "Pokémon: new League Cup and League Challenge prizes from 1 December 2026",
       "summary": "From Tuesday 1 December 2026, Pokémon TCG League Cup top finishers in each age division get a Mega Evolution—Delta Reign playmat, and Pokémon VGC and Pokémon GO top finishers get an acrylic standee of the Sky High Pokémon. At select Play! Pokémon Stores, players in Friendly Tournaments, League Challenges and League Cups can also get Play! Pokémon-stamped Cinderace, Lunatone and Mega Signal promo cards.",
