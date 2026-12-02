@@ -10,7 +10,7 @@ import { readFile, writeFile, mkdir, access, appendFile } from "node:fs/promises
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { USER_AGENT, MAX_AGE_DAYS, MAX_FETCHES_PER_SOURCE, GAMES, SOURCES, EXCLUDE, CATEGORY_RULES, FORMATS } from "./sources.mjs";
-import { blocks, banChanges, statedEffectiveDate, ygoListChanges, eventFacts } from "./facts.mjs";
+import { blocks, banChanges, statedEffectiveDate, statedReleaseDate, ygoListChanges, eventFacts } from "./facts.mjs";
 import { newsOrder } from "./order.mjs";
 import { fmtLong } from "./dates.mjs";
 import { applyChrome } from "../site/apply-chrome.mjs";
@@ -29,11 +29,18 @@ const MONTHS = ["january", "february", "march", "april", "may", "june", "july", 
 
 class AccessRestricted extends Error {}
 
+// Tournament results / recaps of championship-level events: flagged for a person (see "review" in main()).
+const RESULTS = /(recap|results|winners|best[- ]ofs?|top[- ]decks)/i;
+const RESULTS_EVENT = /(championships?|challenge|regional|\bopen\b|\bycs\b|international|worlds|pro[- ]tour|spotlight|continental)/i;
+const EXCLUDE_NOT_RESULTS = /(secret[- ]lair|video[- ]game|master[- ]duel|duel[- ]links|tcg[- ]live|tcg[- ]pocket|pok[eé]mon[- ](go|champions|unite)|livestream|twitch|youtube)/i;
+const NEEDS_PERSON = new Set(["skipped:rules-change-not-extractable", "skipped:no-release-date-stated", "skipped:no-structured-event-details", "skipped:no-card-changes-found"]);
+
 /* ---------------- HTTP: polite, robots-aware, never bypasses challenges ---------------- */
 const lastHit = new Map();
 const robotsCache = new Map();
+const crawlDelayMs = new Map(); // from robots.txt "Crawl-delay", per host (never shorter than 1.2 s)
 async function politeDelay(host) {
-  const wait = (lastHit.get(host) || 0) + 1200 - Date.now();
+  const wait = (lastHit.get(host) || 0) + Math.max(1200, crawlDelayMs.get(host) || 0) - Date.now();
   if (wait > 0) await new Promise(r => setTimeout(r, wait));
   lastHit.set(host, Date.now());
 }
@@ -42,7 +49,7 @@ async function rawGet(url) {
   await politeDelay(u.host);
   const res = await fetch(url, { headers: { "User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml,application/xml,application/json;q=0.9,*/*;q=0.8" }, redirect: "follow", signal: AbortSignal.timeout(25000) });
   const body = await res.text();
-  if (res.headers.get("cf-mitigated") || /_Incapsula_Resource|cf-chl-|Just a moment\.\.\./.test(body.slice(0, 4000))) {
+  if (res.headers.get("cf-mitigated") || /_Incapsula_Resource|cf-chl-|Just a moment\.\.\.|Pardon Our Interruption/.test(body.slice(0, 4000))) {
     throw new AccessRestricted(`${u.host} serves a bot challenge to automated clients (HTTP ${res.status})`);
   }
   if (res.status === 403 || res.status === 429) throw new AccessRestricted(`${u.host} refused automated access (HTTP ${res.status})`);
@@ -54,7 +61,7 @@ async function robotsAllows(url) {
     let rules = [];
     try {
       const r = await rawGet(`${u.protocol}//${u.host}/robots.txt`);
-      if (r.status === 200) rules = parseRobots(r.body);
+      if (r.status === 200) { rules = parseRobots(r.body); if (rules.crawlDelay) crawlDelayMs.set(u.host, Math.min(rules.crawlDelay, 30) * 1000); }
     } catch (e) { if (e instanceof AccessRestricted) throw e; }
     robotsCache.set(u.host, rules);
   }
@@ -75,9 +82,13 @@ function parseRobots(txt) {
     if (!cur) continue;
     if (key === "disallow") cur.rules.push({ path: val, allow: false });
     if (key === "allow") cur.rules.push({ path: val, allow: true });
+    if (key === "crawl-delay" && Number(val) > 0) cur.crawlDelay = Number(val);
   }
   const mine = groups.filter(g => g.agents.some(a => a.startsWith("realrunecardsnewsbot")));
-  return (mine.length ? mine : groups.filter(g => g.agents.includes("*"))).flatMap(g => g.rules);
+  const chosen = mine.length ? mine : groups.filter(g => g.agents.includes("*"));
+  const rules = chosen.flatMap(g => g.rules);
+  rules.crawlDelay = Math.max(0, ...chosen.map(g => g.crawlDelay || 0));
+  return rules;
 }
 async function get(url) {
   if (!(await robotsAllows(url))) throw new AccessRestricted(`robots.txt disallows ${url}`);
@@ -185,6 +196,38 @@ async function readHtmlList(src) {
   return out;
 }
 
+// Gamespress press sites (press.pokemon.com): each <div class="newsItem"> has "MM/DD/YYYY h:mm AM", a headline link.
+async function readGamespress(src) { return parseGamespress((await get(src.url)).body, src.url); }
+function parseGamespress(body, pageUrl) {
+  const base = new URL(pageUrl), out = [], seen = new Set();
+  for (const block of body.split(/<div class="newsItem\b/).slice(1)) {
+    const d = block.match(/<span class="date">\s*(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+    const h = block.match(/<div class="headline">\s*<a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/);
+    if (!d || !h) continue;
+    const url = normalizeUrl(new URL(decode(h[1]), base).toString());
+    if (!url || seen.has(url)) continue; seen.add(url);
+    const date = `${d[3]}-${d[1].padStart(2, "0")}-${d[2].padStart(2, "0")}`;
+    out.push({ url, hint: date, published: date, title: decode(h[2]) });
+  }
+  return out;
+}
+// News index made of tiles (Konami EU): only links inside each tile, with the tile's printed date ("19 November 2026").
+async function readHtmlTiles(src) { return parseTiles((await get(src.url)).body, src); }
+function parseTiles(body, src) {
+  const base = new URL(src.url), out = [], seen = new Set();
+  for (const tile of body.match(src.tile) || []) {
+    const href = (tile.match(/<a[^>]+href=["']([^"'#]+)["']/i) || [])[1];
+    if (!href) continue;
+    const url = normalizeUrl(new URL(decode(href), base).toString());
+    if (!src.include.test(url) || seen.has(url)) continue; seen.add(url);
+    const dm = decode(tile).match(new RegExp(`\\b(\\d{1,2})\\s+(${MONTHS.join("|")})\\s+(\\d{4})\\b`, "i"));
+    const date = dm ? `${dm[3]}-${String(MONTHS.indexOf(dm[2].toLowerCase()) + 1).padStart(2, "0")}-${dm[1].padStart(2, "0")}` : "";
+    const title = decode((tile.match(/<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>/i) || [])[1]);
+    out.push({ url, hint: date, published: date, title });
+  }
+  return out;
+}
+
 // Fetch an article and pull out facts: headline, description (classification only), dates, event details.
 async function readArticle(c) {
   const { body, finalUrl } = await get(c.url);
@@ -235,7 +278,7 @@ function baseItem(game, type, slug, a, headline) {
   };
 }
 function cleanHeadline(t) {
-  return t.replace(/\s*[|–-]\s*(Magic: The Gathering|Disney Lorcana|Riftbound|Yu-Gi-Oh!.*|Pokémon.*)$/i, "").replace(/[®™]/g, "").trim().slice(0, 140);
+  return t.replace(/^\s*(media alert|press release)\s*:\s*/i, "").replace(/\s*[|–-]\s*(Magic: The Gathering|Disney Lorcana|Riftbound|Yu-Gi-Oh!.*|Pokémon.*)$/i, "").replace(/[®™]/g, "").trim().slice(0, 140);
 }
 
 // Returns { item } or { skip: reason }.
@@ -273,6 +316,18 @@ function buildItem(game, type, a) {
       effective: ev.start, location: where, ...(ev.registration ? { registration: ev.registration } : {}) } };
   }
 
+  if (type === "release") {
+    // Only a release date stated on the page itself (headline first, then the opening of the article).
+    const opening = blocks(a.html).slice(0, 25).map(b => b.text).join(" ");
+    const date = statedReleaseDate(a.title) || statedReleaseDate(`${a.description} ${opening}`);
+    if (!date) return { skip: "skipped:no-release-date-stated" };
+    // A date long before the announcement is about some other, older product.
+    if (daysBetween(a.published, date) < -7 || daysBetween(a.published, date) > 450) return { skip: "skipped:release-date-out-of-range" };
+    const summary = `${g.publisher} has announced a release on ${fmtLong(date)}: "${headline}". The official post has the full product list, prerelease details and where to buy.`;
+    const short = headline.length <= 90 ? headline : `${headline.slice(0, 90).replace(/\s+\S*$/, "")}…`;
+    return { item: { ...baseItem(game, type, slug, a, headline), title: `${g.label} release, ${fmtLong(date)}: ${short}`, summary, effective: date } };
+  }
+
   // Rules updates: the concrete change can't be extracted reliably without a person (or an optional
   // language-model step), so these are skipped rather than posted as filler.
   return { skip: "skipped:rules-change-not-extractable" };
@@ -280,15 +335,15 @@ function buildItem(game, type, a) {
 
 // Mirrors the checks in news/news.js so nothing is written that the site would hide.
 function validItem(n) {
-  return !!(n.id && n.title && n.summary && GAMES[n.game] && ["rules", "banlist", "event"].includes(n.type) &&
+  return !!(n.id && n.title && n.summary && GAMES[n.game] && ["rules", "banlist", "event", "release"].includes(n.type) &&
     /^news\/[a-z0-9-]+\/[a-z0-9-]+\/index\.html$/.test(n.url) && /^\d{4}-\d{2}-\d{2}$/.test(n.announced) &&
     (n.type !== "banlist" || n.format) && onOfficialHost(n.source.url, n.game));
 }
 
 function articleHtml(n) {
   const g = GAMES[n.game];
-  const typeLabel = { banlist: "Ban list", rules: "Rules update", event: "Special event" }[n.type];
-  const effLabel = { banlist: "Takes effect", rules: "Takes effect", event: "Event date" }[n.type];
+  const typeLabel = { banlist: "Ban list", rules: "Rules update", event: "Special event", release: "Release date" }[n.type];
+  const effLabel = { banlist: "Takes effect", rules: "Takes effect", event: "Event date", release: "Release date" }[n.type];
   const rows = [
     n.format ? `<dt>Format</dt><dd>${esc(n.format)}</dd>` : "",
     `<dt>Announced</dt><dd><time datetime="${n.announced}">${fmtLong(n.announced)}</time></dd>`,
@@ -428,6 +483,7 @@ async function main() {
   const knownTitles = new Set(feed.items.map(i => i.title.toLowerCase()));
   const report = [];
   const added = [];
+  const review = []; // official, in-scope posts the collector can't summarise faithfully on its own
 
   for (const src of SOURCES) {
     const r = { source: src.id, game: src.game, status: "ok", candidates: 0, fetched: 0, posted: 0, skipped: 0, note: "" };
@@ -470,7 +526,8 @@ async function main() {
         continue;
       }
 
-      const list = src.kind === "sitemap" ? await readSitemap(src) : src.kind === "wp-api" ? await readWpApi(src) : await readHtmlList(src);
+      const readers = { sitemap: readSitemap, "wp-api": readWpApi, gamespress: readGamespress, "html-tiles": readHtmlTiles, "html-list": readHtmlList };
+      const list = await (readers[src.kind] || readHtmlList)(src);
       // Recent first; items without a date hint go last and are dated from the article itself.
       const fresh = list
         .filter(c => !c.hint || daysBetween(c.hint, TODAY) <= MAX_AGE)
@@ -480,8 +537,13 @@ async function main() {
       for (const c of fresh) {
         // Cheap pre-filter on what we already know (URL slug + any title from the API).
         const pre = `${new URL(c.url).pathname.replace(/[-/]/g, " ")} ${c.title || ""} ${c.description || ""}`;
+        // Tournament results can't be summarised automatically; list them for a person instead of dropping them silently.
+        if (RESULTS.test(pre) && RESULTS_EVENT.test(pre) && !EXCLUDE_NOT_RESULTS.test(pre) && (!src.require || src.require.test(pre))) {
+          state.seen[c.url] = { on: TODAY, result: "review:results" }; review.push({ game: src.game, why: "results", url: c.url, title: c.title || "" }); r.skipped++; continue;
+        }
         if (!classify(pre) && !c.title) { state.seen[c.url] = { on: TODAY, result: "skipped:not-in-scope" }; r.skipped++; continue; }
         if (c.title && !classify(pre)) { state.seen[c.url] = { on: TODAY, result: "skipped:not-in-scope" }; r.skipped++; continue; }
+        if (src.require && c.title && !src.require.test(c.title)) { state.seen[c.url] = { on: TODAY, result: "skipped:not-this-game" }; r.skipped++; continue; }
         if (r.fetched >= MAX_FETCHES_PER_SOURCE) { r.note = "Fetch limit reached; remaining items wait for the next run."; break; }
         let a;
         try { a = await readArticle(c); r.fetched++; }
@@ -490,13 +552,18 @@ async function main() {
         let why = "";
         if (!onOfficialHost(a.url, src.game)) why = "skipped:not-official-host";
         else if (!type) why = "skipped:not-in-scope";
+        else if (src.require && !src.require.test(`${a.title} ${a.description}`)) why = "skipped:not-this-game";
         else if (!a.published) why = "skipped:no-publish-date";
         else if (daysBetween(a.published, TODAY) > MAX_AGE) why = "skipped:too-old";
         else if (knownUrls.has(a.url)) why = "skipped:duplicate";
         state.seen[c.url] = { on: TODAY, result: why || "posted" };
         if (why) { r.skipped++; continue; }
         const built = buildItem(src.game, type, a);
-        if (built.skip) { state.seen[c.url].result = built.skip; r.skipped++; continue; }
+        if (built.skip) {
+          state.seen[c.url].result = built.skip; r.skipped++;
+          if (NEEDS_PERSON.has(built.skip)) review.push({ game: src.game, why: built.skip.replace(/^skipped:/, ""), url: a.url, title: a.title });
+          continue;
+        }
         const n = built.item;
         while (knownIds.has(n.id)) { n.id += "-2"; n.url = n.url.replace(/\/index\.html$/, "-2/index.html"); }
         if (knownTitles.has(n.title.toLowerCase()) || !validItem(n)) { state.seen[c.url].result = "skipped:duplicate-or-invalid"; r.skipped++; continue; }
@@ -523,6 +590,10 @@ async function main() {
 
   const lines = [`Player News run ${fmtLong(TODAY)}${DRY ? " (dry run)" : ""}: ${added.length} new item(s).`, "", "| Source | Game | Status | Candidates | Fetched | Posted | Skipped | Note |", "|---|---|---|---|---|---|---|---|"];
   for (const r of report) lines.push(`| ${r.source} | ${r.game} | ${r.status} | ${r.candidates} | ${r.fetched} | ${r.posted} | ${r.skipped} | ${r.note.replace(/\|/g, "/").slice(0, 300)} |`);
+  if (review.length) {
+    lines.push("", "Needs a hand-written post (add to tools/news-updater/editorial-posts.json after checking the official page):");
+    for (const v of review) lines.push(`- [${v.game}/${v.why}] ${v.title} <- ${v.url}`);
+  }
   if (added.length) { lines.push("", "New items:"); for (const n of added) lines.push(`- [${n.game}/${n.type}] ${n.title} <- ${n.source.url}`, `  ${n.summary}`); }
   const text = lines.join("\n");
   console.log(text);
@@ -546,5 +617,5 @@ async function main() {
 }
 
 // Shared with tools/news-updater/add-editorial.mjs (hand-checked posts use the same template and checks).
-export { readArticle, buildItem, validItem, articleHtml, loadFeed, loadState, updateArchive, updateSitemap, normalizeUrl, onOfficialHost, FEED_PATH, STATE_PATH, ROOT };
+export { parseGamespress, parseTiles, parseRobots, classify, readArticle, buildItem, validItem, articleHtml, loadFeed, loadState, updateArchive, updateSitemap, normalizeUrl, onOfficialHost, FEED_PATH, STATE_PATH, ROOT };
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch(e => { console.error(e); process.exitCode = 1; });

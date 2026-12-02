@@ -44,6 +44,21 @@ export function statedEffectiveDate(text) {
   return "";
 }
 
+// Release date stated next to a release verb, e.g. "Arrives February 6, 2027", "available beginning Saturday,
+// Feb. 6, 2027", "Release Date: 28 January 2027", "releases on April 9, 2027". "" when none is stated.
+// Month-only dates ("April 2027") are not specific enough and are ignored.
+export function statedReleaseDate(text) {
+  const lead = "(?:release date|releases?(?: on)?|released on|arrives?(?: on)?|arriving(?: on)?|available(?: (?:on|from|beginning|starting))?|(?:beginning|starting)(?: on| from)?|launch(?:es)?(?: on)?|in stores(?: on| from)?|hits shelves(?: on)?|on sale(?: from| on)?)\\s*[:(]?\\s*";
+  const t = String(text).toLowerCase();
+  const re = [
+    [new RegExp(`${lead}${WEEKDAY}${MON}\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(\\d{4})`), m => iso(m[3], monthIndex(m[1]), m[2])],
+    [new RegExp(`${lead}${WEEKDAY}(\\d{1,2})(?:st|nd|rd|th)?\\s+${MON},?\\s+(\\d{4})`), m => iso(m[3], monthIndex(m[2]), m[1])]
+  ];
+  let best = null;
+  for (const [r, toIso] of re) { const m = t.match(r); if (m && (!best || m.index < best.index)) best = { index: m.index, date: toIso(m) }; }
+  return best ? best.date : "";
+}
+
 const NOT_A_CARD = /^(the|these|this|that|those|it|its|they|we|our|you|you'll|your|all|any|each|following|no|one|two|three|four|five|six|seven|eight|nine|ten|\d+|as|also|however|if|when|while|because|since|after|before|but|so|and|or)\b|\b(that|those|which|who|cards?|battlefields?|list|format|deck|decks|players?|team|update|announcement|changes?|commanders?)\b/i;
 const LEADING_FILLER = /^(as such|additionally|also|however|in addition|finally|furthermore|meanwhile|separately|likewise)\s*,\s*/i;
 function cleanName(s) {

@@ -81,10 +81,29 @@ export const SOURCES = [
     include: /^https:\/\/www\.yugioh-card\.com\/en\/news\/[^/]+\/?$/
   },
   {
+    // Konami's European site is where current TCG news (promotions, events) is posted; /en/news/ is rarely updated.
+    // Only links inside the dated news tiles are followed, so menu pages are never fetched.
+    id: "yugioh-eu-news",
+    game: "yugioh",
+    kind: "html-tiles",
+    url: "https://www.yugioh-card.com/eu/news/",
+    tile: /<article\b[^>]*class="[^"]*news-tile[\s\S]*?<\/article>/gi,
+    include: /^https:\/\/www\.yugioh-card\.com\/eu\/[a-z0-9-]+\/$/
+  },
+  {
     id: "yugioh-forbidden-limited",
     game: "yugioh",
     kind: "ygo-fl",
     url: "https://www.yugioh-card.com/en/limited/"
+  },
+  {
+    // The Pokémon Company International's official press site (reachable by automated clients, unlike
+    // pokemon.com). Lists dated press releases and media alerts; only TCG and Play! Pokémon items are kept.
+    id: "pokemon-press",
+    game: "pokemon",
+    kind: "gamespress",
+    url: "https://press.pokemon.com/en",
+    require: /(trading card game|\btcg\b|play! pok[eé]mon|international championships|world championships)/i
   },
   {
     id: "pokemon-news",
@@ -96,7 +115,7 @@ export const SOURCES = [
 
 // Classification is deliberately conservative: an item is posted only when its
 // headline/URL clearly says what it is. Anything else is recorded as skipped.
-export const EXCLUDE = /(secret[- ]lair|card[- ]image[- ]gallery|design[- ]files|making[- ]magic|magic[- ]story|planeswalker'?s?[- ]guide|collecting|rules[- ]blog|dev[- ]blog|preview|spoiler|sneak[- ]peek|digital[- ]game|livestream|in[- ]memory|recap|results|top[- ]?\d+\b|decklists?|winners|standings|vods?\b)/i;
+export const EXCLUDE = /(secret[- ]lair|card[- ]image[- ]gallery|design[- ]files|making[- ]magic|magic[- ]story|planeswalker'?s?[- ]guide|collecting|rules[- ]blog|dev[- ]blog|preview|spoiler|sneak[- ]peek|digital[- ]game|livestream|in[- ]memory|recap|results|top[- ]?\d+\b|decklists?|winners|standings|vods?\b|trailer|video[- ]game|master[- ]duel|duel[- ]links|tag[- ]force|tcg[- ]live|tcg[- ]pocket|pok[eé]mon[- ](go|champions|sleep|unite)|thanksgiving|parade|twitch|youtube)/i;
 
 export const CATEGORY_RULES = [
   {
@@ -109,7 +128,12 @@ export const CATEGORY_RULES = [
   },
   {
     type: "event",
-    test: /(championships?|world[- ]?champ|\bworlds\b|pro[- ]tour|regional[- ]qualifier|regionals?\b|nationals?\b|invitational|magicon|spotlight|\bycs\b|\bwcq\b|continental|qualifier|festival|convention|tournament[- ]series|organized[- ]play[- ](update|schedule|announcement))/i
+    test: /(championships?|world[- ]?champ|\bworlds\b|pro[- ]tour|regional[- ]qualifier|regionals?\b|nationals?\b|invitational|magicon|spotlight|\bycs\b|\bwcq\b|continental|qualifier|festival|convention|tournament[- ]series|promotion|premiere|organized[- ]play[- ](update|schedule|announcement))/i
+  },
+  {
+    // Sets and products. Posted only when the official page states a concrete release date.
+    type: "release",
+    test: /(release[- ]date|releases?\b|arrives?\b|arriving|available[- ](now|today)|now[- ]available|emerges|expansion|new[- ]set|booster[- ](pack|box)|structure[- ]deck|starter[- ]deck|box[- ]set|bundle|pre-?orders?)/i
   }
 ];
 

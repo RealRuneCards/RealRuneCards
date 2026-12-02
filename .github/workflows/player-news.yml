@@ -1,7 +1,7 @@
 name: Player News updater
 
 # Collects official Magic, Disney Lorcana, Riftbound, Yu-Gi-Oh! and Pokémon announcements
-# (ban lists, rules updates, events), writes original fact-only summaries and
+# (ban lists, rules updates, events, set and product releases), writes original fact-only summaries and
 # publishes them to realrunecards.com/news/. No secrets or API keys are used.
 on:
   schedule:
@@ -37,6 +37,9 @@ jobs:
 
       - name: Check UK ordinal dates and ban-list extraction
         run: node tools/news-updater/test-dates.mjs
+
+      - name: Check source coverage (releases, Pokémon press site, Konami EU news)
+        run: node tools/news-updater/test-coverage.mjs
 
       - name: Collect official announcements
         run: node tools/news-updater/update-news.mjs
