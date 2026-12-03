@@ -1,6 +1,10 @@
 {
   "version": 1,
   "seen": {
+    "https://press.pokemon.com/en/releases/Show-a-Passion-for-Fashion-with-New-Features-Announced-for-Pokemon-Pok/": {
+      "on": "2026-12-03",
+      "result": "skipped:not-this-game"
+    },
     "https://playriftbound.com/en-us/news/organizedplay/regional-championship-na-rules-update/": {
       "on": "2026-12-02",
       "result": "posted:editorial"
