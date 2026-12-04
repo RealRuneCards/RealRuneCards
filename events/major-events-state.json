@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-04",
   "events": [
     {
       "name": "CommandFest São Paulo",
@@ -431,7 +431,6 @@
       "firstSeen": "2026-11-22"
     },
     {
-      "game": "magic",
       "name": "MagicCon: Detroit with Pro Tour Nauctis",
       "tier": "MagicCon + Pro Tour",
       "start": "2027-02-26",
@@ -442,8 +441,9 @@
       "linkLabel": "Official announcement (badges via mtgfestivals.com)",
       "source": "https://magic.gg/news/magiccon-detroit-2027-dive-into-the-gathering",
       "evidence": "Huntington Place, Detroit, Michigan",
-      "curated": true,
+      "game": "magic",
       "key": "magic|flagship|detroit|2027",
+      "curated": true,
       "status": "confirmed",
       "note": "",
       "firstSeen": "2026-11-22"
