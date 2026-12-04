@@ -1,6 +1,14 @@
 {
   "version": 1,
   "seen": {
+    "https://magic.wizards.com/en/news/announcements/magiccon-tokyo-where-titans-gather/": {
+      "on": "2026-12-04",
+      "result": "skipped:not-in-scope"
+    },
+    "https://magic.wizards.com/en/news/mtg-arena/social-updates-and-discord-integration/": {
+      "on": "2026-12-04",
+      "result": "skipped:not-in-scope"
+    },
     "https://press.pokemon.com/en/releases/Show-a-Passion-for-Fashion-with-New-Features-Announced-for-Pokemon-Pok/": {
       "on": "2026-12-03",
       "result": "skipped:not-this-game"
