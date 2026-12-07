@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-07",
   "events": [
     {
       "name": "CommandFest São Paulo",
@@ -186,7 +186,7 @@
       "evidence": "December 4–6, 2026",
       "game": "magic",
       "key": "magic|commandfest|melbourne|2026",
-      "status": "confirmed",
+      "status": "past",
       "note": "",
       "firstSeen": "2026-11-22"
     },
@@ -203,7 +203,7 @@
       "evidence": "December 5–6, 2026",
       "game": "lorcana",
       "key": "lorcana|qualifier|barcelona|2026",
-      "status": "confirmed",
+      "status": "past",
       "note": "",
       "firstSeen": "2026-11-22"
     },
@@ -220,7 +220,7 @@
       "evidence": "December 5–6, 2026",
       "game": "lorcana",
       "key": "lorcana|qualifier|paisley|2026",
-      "status": "confirmed",
+      "status": "past",
       "note": "",
       "firstSeen": "2026-11-22"
     },
