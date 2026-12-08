@@ -1,6 +1,14 @@
 {
   "version": 1,
   "seen": {
+    "https://magic.wizards.com/en/news/mtg-arena/announcements-december-7-2026/": {
+      "on": "2026-12-08",
+      "result": "skipped:not-in-scope"
+    },
+    "https://press.pokemon.com/Items/Details/Pokemon-Trading-Card-Game-Pocket/": {
+      "on": "2026-12-08",
+      "result": "skipped:not-in-scope"
+    },
     "https://press.pokemon.com/en/Items/Details/Pokemon-Trading-Card-Game-Pocket/": {
       "on": "2026-12-06",
       "result": "skipped:not-in-scope"
