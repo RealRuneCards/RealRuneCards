@@ -9,6 +9,14 @@
       "on": "2026-12-08",
       "result": "skipped:not-in-scope"
     },
+    "https://magic.wizards.com/en/news/mtg-arena/arena-powered-cube-draft/": {
+      "on": "2026-12-08",
+      "result": "skipped:not-in-scope"
+    },
+    "https://press.pokemon.com/en/releases/More-Details-Revealed-for-Pokemon-Wild-Card/": {
+      "on": "2026-12-08",
+      "result": "skipped:not-this-game"
+    },
     "https://press.pokemon.com/en/Items/Details/Pokemon-Trading-Card-Game-Pocket/": {
       "on": "2026-12-06",
       "result": "skipped:not-in-scope"
