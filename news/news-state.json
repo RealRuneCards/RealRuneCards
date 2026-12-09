@@ -1,6 +1,10 @@
 {
   "version": 1,
   "seen": {
+    "https://disneylorcana.com/en/news/2026/12/recap-2026-disney-lorcana-tcg-world-championship/": {
+      "on": "2026-12-09",
+      "result": "review:results"
+    },
     "https://magic.wizards.com/en/news/mtg-arena/announcements-december-7-2026/": {
       "on": "2026-12-08",
       "result": "skipped:not-in-scope"
