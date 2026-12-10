@@ -1,6 +1,18 @@
 {
   "version": 1,
   "seen": {
+    "https://magic.wizards.com/en/news/announcements/commander-banned-and-restricted-february-9-2026/": {
+      "on": "2026-12-10",
+      "result": "skipped:too-old"
+    },
+    "https://magic.wizards.com/en/news/announcements/magic-the-gathering-and-star-wars-unite-two-legendary-fandoms/": {
+      "on": "2026-12-10",
+      "result": "skipped:not-in-scope"
+    },
+    "https://press.pokemon.com/en/releases/Pokemon-Pokopia-Expansion-PassPart-2-Dazzling-Decorations-Available-No/": {
+      "on": "2026-12-10",
+      "result": "skipped:not-this-game"
+    },
     "https://disneylorcana.com/en/news/2026/12/recap-2026-disney-lorcana-tcg-world-championship/": {
       "on": "2026-12-09",
       "result": "review:results"
