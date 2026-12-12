@@ -1,6 +1,10 @@
 {
   "version": 1,
   "seen": {
+    "https://magic.wizards.com/en/news/mtg-arena/premier-play-2027/": {
+      "on": "2026-12-12",
+      "result": "skipped:not-in-scope"
+    },
     "https://magic.wizards.com/en/news/announcements/commander-banned-and-restricted-february-9-2026/": {
       "on": "2026-12-10",
       "result": "skipped:too-old"
