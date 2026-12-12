@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-12",
   "events": [
     {
       "name": "CommandFest São Paulo",
@@ -481,6 +481,23 @@
       "status": "confirmed",
       "note": "",
       "firstSeen": "2026-11-22"
+    },
+    {
+      "name": "Magic Spotlight Series",
+      "tier": "Spotlight",
+      "start": "2027-03-13",
+      "end": "2027-03-14",
+      "city": "Zagreb, Croatia",
+      "venue": "",
+      "link": "https://magic.gg/events",
+      "linkLabel": "Official schedule",
+      "source": "https://magic.gg/events",
+      "evidence": "March 13–14, 2027",
+      "game": "magic",
+      "key": "magic|spotlight|zagreb|2027",
+      "status": "confirmed",
+      "note": "",
+      "firstSeen": "2026-12-12"
     },
     {
       "name": "Challenge Championship Qualifier Zürich",
