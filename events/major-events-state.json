@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "events": [
     {
       "name": "CommandFest São Paulo",
@@ -272,7 +272,7 @@
       "evidence": "December 12, 2026",
       "game": "lorcana",
       "key": "lorcana|qualifier|saintpeters|2026",
-      "status": "confirmed",
+      "status": "past",
       "note": "",
       "firstSeen": "2026-11-22"
     },
@@ -515,6 +515,23 @@
       "status": "confirmed",
       "note": "",
       "firstSeen": "2026-11-22"
+    },
+    {
+      "name": "Magic Spotlight Series",
+      "tier": "Spotlight",
+      "start": "2027-03-20",
+      "end": "2027-03-21",
+      "city": "Toronto, Canada",
+      "venue": "",
+      "link": "https://magic.gg/events",
+      "linkLabel": "Official schedule",
+      "source": "https://magic.gg/events",
+      "evidence": "March 20–21, 2027",
+      "game": "magic",
+      "key": "magic|spotlight|toronto|2027",
+      "status": "confirmed",
+      "note": "",
+      "firstSeen": "2026-12-13"
     },
     {
       "name": "Riftbound Continental Dallas",
