@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "events": [
     {
       "name": "CommandFest São Paulo",
@@ -237,7 +237,7 @@
       "evidence": "December 11–13, 2026",
       "game": "magic",
       "key": "magic|commandfest|alexandria|2026",
-      "status": "confirmed",
+      "status": "past",
       "note": "",
       "firstSeen": "2026-11-22"
     },
@@ -255,7 +255,7 @@
       "evidence": "Convergence Fest in Las Vegas, NV, USA. It will run December 11-13",
       "curated": true,
       "key": "riftbound|regionalchampionship|lasvegas|2026",
-      "status": "confirmed",
+      "status": "past",
       "note": "",
       "firstSeen": "2026-11-22"
     },
