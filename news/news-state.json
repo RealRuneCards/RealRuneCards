@@ -1,6 +1,26 @@
 {
   "version": 1,
   "seen": {
+    "https://magic.wizards.com/en/news/announcements/the-2026-magic-the-gathering-holiday-promo-card/": {
+      "on": "2026-12-15",
+      "result": "skipped:not-in-scope"
+    },
+    "https://magic.wizards.com/en/news/mtg-arena/announcements-december-14-2026/": {
+      "on": "2026-12-15",
+      "result": "skipped:not-in-scope"
+    },
+    "https://magic.wizards.com/en/news/announcements/secret-lair-announces-doomsdrop/": {
+      "on": "2026-12-15",
+      "result": "skipped:not-in-scope"
+    },
+    "https://magic.wizards.com/en/news/announcements/commander-banned-and-restricted-december-14-2026/": {
+      "on": "2026-12-15",
+      "result": "posted"
+    },
+    "https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026/": {
+      "on": "2026-12-15",
+      "result": "skipped:not-in-scope"
+    },
     "https://magic.wizards.com/en/news/mtg-arena/premier-play-2027/": {
       "on": "2026-12-12",
       "result": "skipped:not-in-scope"

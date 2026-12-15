@@ -18,8 +18,54 @@
 */
 window.RRC_NEWS_FEED = {
   "schema_version": "2",
-  "generated": "2026-12-02",
+  "generated": "2026-12-15",
   "items": [
+    {
+      "id": "magic-commander-banned-and-restricted-december-14-2026",
+      "game": "magic",
+      "type": "banlist",
+      "status": "announced",
+      "url": "news/magic/commander-banned-and-restricted-december-14-2026/index.html",
+      "announced": "2026-12-14",
+      "announced_at": "2026-12-14T16:01:00.000Z",
+      "added_at": "2026-12-15T13:55:50.248Z",
+      "updated": "2026-12-15",
+      "source": {
+        "kind": "article",
+        "name": "Magic: The Gathering (Wizards of the Coast)",
+        "url": "https://magic.wizards.com/en/news/announcements/commander-banned-and-restricted-december-14-2026/",
+        "headline": "Commander Banned and Restricted Announcement – December 14, 2026"
+      },
+      "media": {
+        "type": "image",
+        "src": "news-media/rrc-magic.svg",
+        "alt": "Real Rune Cards Magic news graphic",
+        "rights": "store-owned"
+      },
+      "auto": true,
+      "reviewed": {
+        "by": "Real Rune Cards automatic news collector (facts taken from the official source; no publisher text copied)",
+        "on": "2026-12-15"
+      },
+      "title": "Magic ban list: 3 changes",
+      "summary": "No longer banned in Commander: Griselbrand; Sylvan Primordial. Now banned in Commander: Rhystic Study at this time or.",
+      "format": "Commander",
+      "details": [
+        {
+          "heading": "No longer banned in Commander",
+          "items": [
+            "Griselbrand",
+            "Sylvan Primordial"
+          ]
+        },
+        {
+          "heading": "Now banned in Commander",
+          "items": [
+            "Rhystic Study at this time or"
+          ]
+        }
+      ]
+    },
     {
       "id": "magic-banned-and-restricted-november-30-2026",
       "game": "magic",
