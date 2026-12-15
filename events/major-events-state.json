@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "events": [
     {
       "name": "CommandFest São Paulo",
@@ -289,7 +289,7 @@
       "evidence": "December 12–14, 2026",
       "game": "magic",
       "key": "magic|commandfest|marl|2026",
-      "status": "confirmed",
+      "status": "past",
       "note": "",
       "firstSeen": "2026-11-22"
     },
