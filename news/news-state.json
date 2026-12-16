@@ -1,6 +1,14 @@
 {
   "version": 1,
   "seen": {
+    "https://magic.wizards.com/en/news/announcements/bring-two-new-secret-lair-drops-to-your-multiverse-with-reality-fracture/": {
+      "on": "2026-12-16",
+      "result": "skipped:not-in-scope"
+    },
+    "https://playriftbound.com/en-us/news/announcements/january-merch-store-update/": {
+      "on": "2026-12-16",
+      "result": "skipped:not-in-scope"
+    },
     "https://magic.wizards.com/en/news/announcements/the-2026-magic-the-gathering-holiday-promo-card/": {
       "on": "2026-12-15",
       "result": "skipped:not-in-scope"
