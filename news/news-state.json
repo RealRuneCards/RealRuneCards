@@ -1,6 +1,10 @@
 {
   "version": 1,
   "seen": {
+    "https://playriftbound.com/en-us/news/announcements/best-ofs-for-the-north-american-championship/": {
+      "on": "2026-12-18",
+      "result": "review:results"
+    },
     "https://magic.wizards.com/en/news/announcements/bring-two-new-secret-lair-drops-to-your-multiverse-with-reality-fracture/": {
       "on": "2026-12-16",
       "result": "skipped:not-in-scope"
