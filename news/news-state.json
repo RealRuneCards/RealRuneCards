@@ -1,6 +1,10 @@
 {
   "version": 1,
   "seen": {
+    "https://playriftbound.com/en-us/news/announcements/legacy-preview-season/": {
+      "on": "2026-12-19",
+      "result": "skipped:not-in-scope"
+    },
     "https://playriftbound.com/en-us/news/announcements/best-ofs-for-the-north-american-championship/": {
       "on": "2026-12-18",
       "result": "review:results"
