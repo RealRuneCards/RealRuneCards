@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-21",
   "events": [
     {
       "name": "CommandFest São Paulo",
@@ -306,7 +306,7 @@
       "evidence": "December 18–20, 2026",
       "game": "lorcana",
       "key": "lorcana|challenge|tampa|2026",
-      "status": "confirmed",
+      "status": "past",
       "note": "",
       "firstSeen": "2026-11-22"
     },
@@ -323,7 +323,7 @@
       "evidence": "December 19–20, 2026",
       "game": "lorcana",
       "key": "lorcana|qualifier|ridgecrest|2026",
-      "status": "confirmed",
+      "status": "past",
       "note": "",
       "firstSeen": "2026-11-22"
     },
