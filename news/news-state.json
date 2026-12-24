@@ -1,6 +1,10 @@
 {
   "version": 1,
   "seen": {
+    "https://disneylorcana.com/en/news/2026/12/holder-tampa-challenge-recap/": {
+      "on": "2026-12-24",
+      "result": "review:results"
+    },
     "https://playriftbound.com/en-us/news/announcements/legacy-preview-season/": {
       "on": "2026-12-19",
       "result": "skipped:not-in-scope"
